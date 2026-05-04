@@ -1,0 +1,16 @@
+# docker-compose.yml
+services:
+  postgres:
+    image: postgres:16
+    container_name: stockpilot-postgres
+    environment:
+      POSTGRES_DB: stockpilot
+      POSTGRES_USER: stockpilot_user
+      POSTGRES_PASSWORD: stockpilot_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - stockpilot_data:/var/lib/postgresql/data
+
+volumes:
+  stockpilot_data:
